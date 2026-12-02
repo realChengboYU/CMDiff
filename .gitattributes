@@ -1,0 +1,20 @@
+# Normalize line endings to LF on commit, checkout as needed
+* text=auto
+
+# Explicit text file types
+*.py   text eol=lf
+*.md   text eol=lf
+*.txt  text eol=lf
+*.json text eol=lf
+*.yml  text eol=lf
+*.yaml text eol=lf
+*.sh   text eol=lf
+
+# Binary files
+*.png  binary
+*.jpg  binary
+*.jpeg binary
+*.pt   binary
+*.pth  binary
+*.xlsx binary
+*.zip  binary

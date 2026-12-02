@@ -1,0 +1,29 @@
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.venv/
+venv/
+
+# IDE / editor
+.idea/
+.vscode/
+
+# Model weights / checkpoints
+*.pt
+*.pth
+*.ckpt
+weight/
+
+# Generated images / logs
+generate_imgs/
+logs/
+
+# Datasets
+Dataset/
+data/
+*.zip
+
+# OS
+.DS_Store
+Thumbs.db

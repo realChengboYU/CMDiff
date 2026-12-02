@@ -1,0 +1,57 @@
+{
+  "name": "EnhanceDiff",
+  "hyperParameter": {
+      "epochs": 1001,
+      "start_epoch": 0,
+      "loss_step": 1,
+      "save_model_epoch_step": 10
+  },
+  "dataset": {
+      "train": { "path":"/home/dell/桌面/sdd/亮度增强/EnhanceDiff/Dataset/LSRW_train",
+                "phase": "train",
+                "batch_size": 2,
+                "shuffle": true,
+                "drop_last": true,
+                "use_dataTransform": true,
+                "resize": false,
+                "imgSize": 1
+      },
+      "valid": { "dataset_name": "LSRW",
+                "path": "/home/dell/桌面/sdd/亮度增强/EnhanceDiff/Dataset/LSRW",
+                "phase": "valid",
+                "batch_size": 1,
+                "shuffle": false,
+                "drop_last": false,
+                "use_dataTransform": true,
+                "resize": false,
+                "imgSize": -1,
+                "generat_imgs_num": 1
+      }
+  },
+  "diffusion_model": {
+       "T": 2000,
+        "T_fine": 50,
+       "beta_schedule_type": "cosine",
+       "add_noise": false,
+       "loss_scale": 256
+  },
+  "Condition_Noise_Predictor": {
+      "use_preTrain_model": true,
+      "preTrain_Model_path": "weight/LSRW/epoch_100.pt",
+      "concat_type": "ABX",
+      "UNet": { "in_channels": 9,
+                "out_channels": 3,
+                "model_channels": 64,
+                "num_res_blocks": 2,
+                "dropout": 0.1,
+                "time_embed_dim_mult":4,
+                "down_sample_mult": [1, 2, 4, 8]
+      }
+  },
+  "optimizer": {
+      "init_lr": 1e-4,
+      "use_lr_scheduler": true,
+      "StepLR_size": 20,
+      "StepLR_gamma": 0.99
+  }
+}

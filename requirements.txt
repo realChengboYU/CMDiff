@@ -1,0 +1,26 @@
+# CMDiff dependencies
+#
+# Core deep-learning stack
+torch>=2.0
+torchvision>=0.15
+numpy
+tqdm
+timm
+einops
+opencv-python
+pillow
+tensorboard
+
+# OpenAI CLIP (provides `import clip`)
+#   Official package: https://github.com/openai/CLIP
+#   Install with:
+#     pip install git+https://github.com/openai/CLIP.git
+#   or use the PyPI build:  pip install clip-anytorch
+# clip-anytorch
+
+# Mamba / selective-scan CUDA ops (GPU-only)
+#   https://github.com/state-spaces/mamba
+#   Install with:
+#     pip install mamba-ssm causal-conv1d
+mamba-ssm
+causal-conv1d
